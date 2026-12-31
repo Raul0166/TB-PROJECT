@@ -1,0 +1,50 @@
+{
+  "source_format": "coco_json:TBX11K_trainval.json",
+  "apply_clahe": false,
+  "seed": 42,
+  "dropped": {
+    "tb_missing_bbox": 1,
+    "exact_duplicate": 126
+  },
+  "dropped_examples": {
+    "tb_missing_bbox": [
+      "tb1199.png"
+    ]
+  },
+  "total_clean_images": 8273,
+  "splits": {
+    "train": {
+      "images": 5791,
+      "boxes": 853,
+      "categories": {
+        "active_tb": 442,
+        "both_tb": 22,
+        "healthy": 2659,
+        "obsolete_tb": 97,
+        "sick_non_tb": 2571
+      }
+    },
+    "val": {
+      "images": 1240,
+      "boxes": 177,
+      "categories": {
+        "active_tb": 94,
+        "both_tb": 4,
+        "healthy": 570,
+        "obsolete_tb": 21,
+        "sick_non_tb": 551
+      }
+    },
+    "test": {
+      "images": 1242,
+      "boxes": 181,
+      "categories": {
+        "active_tb": 94,
+        "both_tb": 4,
+        "healthy": 571,
+        "obsolete_tb": 21,
+        "sick_non_tb": 552
+      }
+    }
+  }
+}

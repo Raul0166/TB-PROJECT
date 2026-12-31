@@ -1,0 +1,164 @@
+{
+  "data_dir": "C:\\Users\\MS\\tb_diagnosis_data\\processed\\tbx11k_yolo",
+  "splits": {
+    "test": {
+      "image_count": 1242,
+      "positive_images": 119,
+      "negative_empty_label_images": 1123,
+      "missing_labels": 0,
+      "orphan_labels": 0,
+      "corrupt_images": 0,
+      "bad_label_files": 0,
+      "total_boxes": 181,
+      "class_box_counts": {
+        "0": 146,
+        "1": 35
+      },
+      "degenerate_boxes": 0,
+      "full_image_boxes": 0,
+      "width_min_med_max": [
+        512,
+        512,
+        512
+      ],
+      "height_min_med_max": [
+        512,
+        512,
+        512
+      ],
+      "flagged_low_res": 0,
+      "flagged_colored": 0,
+      "flagged_blurry": 0,
+      "flagged_low_contrast": 0,
+      "sample_flagged_colored": [],
+      "sample_corrupt": [],
+      "sample_missing_labels": [],
+      "sample_bad_labels": []
+    },
+    "train": {
+      "image_count": 5791,
+      "positive_images": 561,
+      "negative_empty_label_images": 5230,
+      "missing_labels": 0,
+      "orphan_labels": 0,
+      "corrupt_images": 0,
+      "bad_label_files": 0,
+      "total_boxes": 853,
+      "class_box_counts": {
+        "0": 684,
+        "1": 169
+      },
+      "degenerate_boxes": 0,
+      "full_image_boxes": 0,
+      "width_min_med_max": [
+        512,
+        512,
+        512
+      ],
+      "height_min_med_max": [
+        512,
+        512,
+        512
+      ],
+      "flagged_low_res": 0,
+      "flagged_colored": 0,
+      "flagged_blurry": 0,
+      "flagged_low_contrast": 0,
+      "sample_flagged_colored": [],
+      "sample_corrupt": [],
+      "sample_missing_labels": [],
+      "sample_bad_labels": []
+    },
+    "val": {
+      "image_count": 1240,
+      "positive_images": 119,
+      "negative_empty_label_images": 1121,
+      "missing_labels": 0,
+      "orphan_labels": 0,
+      "corrupt_images": 0,
+      "bad_label_files": 0,
+      "total_boxes": 177,
+      "class_box_counts": {
+        "0": 142,
+        "1": 35
+      },
+      "degenerate_boxes": 0,
+      "full_image_boxes": 0,
+      "width_min_med_max": [
+        512,
+        512,
+        512
+      ],
+      "height_min_med_max": [
+        512,
+        512,
+        512
+      ],
+      "flagged_low_res": 0,
+      "flagged_colored": 0,
+      "flagged_blurry": 0,
+      "flagged_low_contrast": 0,
+      "sample_flagged_colored": [],
+      "sample_corrupt": [],
+      "sample_missing_labels": [],
+      "sample_bad_labels": []
+    }
+  },
+  "dimensions": {
+    "completeness": {
+      "total_images": 8273,
+      "total_boxes": 1211,
+      "global_class_box_counts": {
+        "0": 972,
+        "1": 239
+      },
+      "total_missing_labels": 0,
+      "splits_present": [
+        "test",
+        "train",
+        "val"
+      ]
+    },
+    "accuracy_validity": {
+      "corrupt_images": 0,
+      "bad_label_files": 0
+    },
+    "consistency": {
+      "image_extensions": {
+        ".png": 8273
+      },
+      "image_modes": {
+        "RGB": 8273
+      },
+      "width_min_med_max": [
+        512,
+        512,
+        512
+      ],
+      "height_min_med_max": [
+        512,
+        512,
+        512
+      ]
+    },
+    "uniqueness": {
+      "exact_md5_duplicate_groups": 0,
+      "exact_md5_extra_files": 0,
+      "phash_exact_collision_groups": 21
+    },
+    "integrity_leakage": {
+      "cross_split_exact_md5_leaks": 0,
+      "cross_split_phash_leaks": 0,
+      "cross_split_filename_overlaps": 0,
+      "sample_exact_leaks": []
+    },
+    "relevance_quality": {
+      "flagged_low_res_under_256px": 0,
+      "flagged_colored_or_overlay": 0,
+      "flagged_blurry": 0,
+      "flagged_low_contrast_or_entropy": 0,
+      "median_entropy_bits": 7.358
+    }
+  },
+  "issues_summary": []
+}

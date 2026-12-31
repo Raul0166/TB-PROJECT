@@ -1,0 +1,71 @@
+{% extends "diagnosis/base.html" %}
+{% block title %}Dashboard — TB Screening Assistant{% endblock %}
+{% block content %}
+<div class="disclaimer">{{ disclaimer }}</div>
+
+<div class="grid-3" style="margin-bottom:1.25rem;">
+  <div class="stat">
+    <div class="stat-label">Total Screenings</div>
+    <div class="stat-value">{{ total_scans }}</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">TB Signs Flagged</div>
+    <div class="stat-value">{{ flagged_count }}</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Model Status</div>
+    <div style="margin-top:0.5rem;">
+      {% if model_ready %}
+        <span class="badge badge-ok">Ready</span>
+      {% else %}
+        <span class="badge badge-warn">Not Loaded</span>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+    <h2 style="margin:0;">Recent Screenings</h2>
+    <a class="btn" href="{% url 'upload_xray' %}">+ New Chest X-Ray</a>
+  </div>
+  {% if scans %}
+    <table style="margin-top:1rem;">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Date</th>
+          <th>Result</th>
+          <th>Top Confidence</th>
+          <th>Boxes</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for scan in scans %}
+          <tr>
+            <td>#{{ scan.pk }}</td>
+            <td>{{ scan.uploaded_at|date:"Y-m-d H:i" }}</td>
+            <td>
+              {% if scan.diagnosis_result == "ACTIVE_TB_SUSPECTED" %}
+                <span class="badge badge-danger">{{ scan.get_diagnosis_result_display }}</span>
+              {% elif scan.diagnosis_result == "OBSOLETE_TB_SIGN" %}
+                <span class="badge badge-warn">{{ scan.get_diagnosis_result_display }}</span>
+              {% elif scan.diagnosis_result == "NO_TB_DETECTED" %}
+                <span class="badge badge-ok">{{ scan.get_diagnosis_result_display }}</span>
+              {% else %}
+                <span class="badge badge-muted">{{ scan.get_diagnosis_result_display }}</span>
+              {% endif %}
+            </td>
+            <td>{{ scan.confidence_percent }}%</td>
+            <td>{{ scan.num_detections }}</td>
+            <td><a href="{% url 'scan_detail' scan.pk %}">View</a></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p style="color:#52677a; margin-top:1rem;">No chest X-rays screened yet. Upload your first image to begin.</p>
+  {% endif %}
+</div>
+{% endblock %}

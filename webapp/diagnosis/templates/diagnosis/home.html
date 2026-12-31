@@ -1,0 +1,45 @@
+{% extends "diagnosis/base.html" %}
+{% block title %}TB Diagnosis Assistant v2 — Home{% endblock %}
+{% block content %}
+<section class="card hero">
+  <h1>Chest X-Ray Tuberculosis Screening Assistant</h1>
+  <p>
+    An upgraded YOLO lesion-detection and screening system built on curated clinical
+    chest radiographs (TBX11K), featuring automated X-ray quality validation,
+    bounding-box localization, confidence scores, and scan history tracking.
+  </p>
+  <div style="margin-top:1.25rem; display:flex; gap:0.75rem; flex-wrap:wrap;">
+    {% if user.is_authenticated %}
+      <a class="btn" href="{% url 'upload_xray' %}">Upload Chest X-Ray</a>
+      <a class="btn btn-secondary" href="{% url 'dashboard' %}">View Dashboard</a>
+    {% else %}
+      <a class="btn" href="{% url 'register' %}">Create Account</a>
+      <a class="btn btn-secondary" href="{% url 'login' %}">Sign In</a>
+    {% endif %}
+  </div>
+</section>
+
+<div class="disclaimer">{{ disclaimer }}</div>
+
+<div class="grid-3">
+  <div class="card">
+    <h3>Quality Gate</h3>
+    <p>Rejects corrupted, low-resolution, blurry, or colored non-X-ray uploads before inference runs.</p>
+  </div>
+  <div class="card">
+    <h3>YOLO Localization</h3>
+    <p>Highlights suspected active or obsolete TB regions with bounding boxes and confidence scores.</p>
+  </div>
+  <div class="card">
+    <h3>Model Status</h3>
+    {% if model_ready %}
+      <span class="badge badge-ok">Trained Weights Ready</span>
+    {% else %}
+      <span class="badge badge-warn">Awaiting Trained Weights</span>
+    {% endif %}
+    <p style="margin-top:0.5rem; font-size:0.9rem; color:#52677a;">
+      All predictions are stored privately per user account for review and follow-up.
+    </p>
+  </div>
+</div>
+{% endblock %}

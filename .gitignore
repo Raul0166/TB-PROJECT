@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environment & secrets
+.env
+*.secret
+*.key
+
+# Datasets & large artifacts (never commit raw medical data or big weights)
+data/raw/*
+data/interim/*
+data/processed/*
+!data/README.md
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+models/*.pt
+models/*.onnx
+models/*.engine
+*.pt
+*.onnx
+*.engine
+runs/
+*.cache
+
+# Django runtime files
+webapp/db.sqlite3
+webapp/media/*
+!webapp/media/.gitkeep
+webapp/staticfiles/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

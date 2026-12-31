@@ -1,0 +1,53 @@
+# Reproducible YOLO Training Configuration for TB Detection (CXR)
+# Augmentations are domain-adapted for grayscale chest radiographs:
+# - Disabled hue/saturation jitter (hsv_h=0.0, hsv_s=0.0) — X-rays are grayscale
+# - Gentle brightness/contrast jitter (hsv_v=0.15) — simulates exposure variation
+# - No vertical flips (flipud=0.0) — lungs are anatomically top/bottom oriented
+# - Disabled mixup (0.0) and moderate/low mosaic (0.3, closed early) to preserve anatomy
+
+model: yolo11s.pt
+data_config: configs/data.yaml
+project: runs/detect
+name: tbx11k_yolo11s_baseline
+
+epochs: 60
+patience: 15
+batch: 8
+imgsz: 640
+device: auto          # auto-selects cuda:0 if available, else cpu
+workers: 4
+seed: 42
+deterministic: true
+amp: true             # mixed precision for faster RTX 4050 training
+
+# Optimizer & LR schedule
+optimizer: AdamW
+lr0: 0.0005
+lrf: 0.01
+weight_decay: 0.0005
+warmup_epochs: 3.0
+cos_lr: true
+
+# Domain-appropriate CXR augmentations
+hsv_h: 0.0
+hsv_s: 0.0
+hsv_v: 0.15
+degrees: 7.0
+translate: 0.05
+scale: 0.15
+shear: 0.0
+perspective: 0.0
+flipud: 0.0
+fliplr: 0.5
+mosaic: 0.3
+close_mosaic: 15
+mixup: 0.0
+copy_paste: 0.0
+erasing: 0.1
+
+# Validation & saving
+val: true
+plots: true
+save: true
+save_period: 10
+exist_ok: false

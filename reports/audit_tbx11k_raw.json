@@ -1,0 +1,44 @@
+{
+  "total": 8400,
+  "missing": 0,
+  "corrupt": 0,
+  "modes": {
+    "RGB": 8400
+  },
+  "sizes": {
+    "(512, 512)": 8400
+  },
+  "exact_dup_groups": 126,
+  "exact_dup_extra_files": 126,
+  "phash_dup_groups": 147,
+  "phash_dup_extra_files": 147,
+  "sample_exact_dups": [
+    [
+      "s0009.png",
+      "s3576.png"
+    ],
+    [
+      "s0021.png",
+      "s0740.png"
+    ],
+    [
+      "s0045.png",
+      "s4496.png"
+    ],
+    [
+      "s0055.png",
+      "s0480.png"
+    ],
+    [
+      "s0070.png",
+      "s1016.png"
+    ]
+  ],
+  "low_res": 0,
+  "colored": 0,
+  "blurry": 0,
+  "low_contrast": 0,
+  "entropy_med": 7.359,
+  "contrast_med": 64.609,
+  "sharpness_med": 85.291
+}

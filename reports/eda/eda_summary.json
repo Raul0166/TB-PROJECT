@@ -1,0 +1,28 @@
+{
+  "total_images": 8273,
+  "total_boxes": 1211,
+  "splits": {
+    "train": 5791,
+    "test": 1242,
+    "val": 1240
+  },
+  "categories": {
+    "healthy": 3800,
+    "sick_non_tb": 3674,
+    "active_tb": 630,
+    "obsolete_tb": 139,
+    "active+obsolete_tb": 30
+  },
+  "binary_balance": {
+    "non_tb": 7474,
+    "tb_positive": 799
+  },
+  "box_classes": {
+    "active_tb": 972,
+    "obsolete_tb": 239
+  },
+  "width_median": 512.0,
+  "height_median": 512.0,
+  "median_entropy_bits": 7.35144829750061,
+  "median_contrast_std": 65.90314902437436
+}

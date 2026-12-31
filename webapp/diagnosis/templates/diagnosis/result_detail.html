@@ -1,0 +1,86 @@
+{% extends "diagnosis/base.html" %}
+{% block title %}Screening Result #{{ scan.pk }}{% endblock %}
+{% block content %}
+<div class="disclaimer">{{ disclaimer }}</div>
+
+<div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+    <div>
+      <h2 style="margin:0;">Screening Result #{{ scan.pk }}</h2>
+      <div style="color:#52677a; font-size:0.9rem;">
+        Uploaded {{ scan.uploaded_at|date:"Y-m-d H:i" }} &middot; Model: <code>{{ scan.model_version|default:"n/a" }}</code>
+      </div>
+    </div>
+    <div>
+      {% if scan.diagnosis_result == "ACTIVE_TB_SUSPECTED" %}
+        <span class="badge badge-danger" style="font-size:0.95rem;">{{ scan.get_diagnosis_result_display }}</span>
+      {% elif scan.diagnosis_result == "OBSOLETE_TB_SIGN" %}
+        <span class="badge badge-warn" style="font-size:0.95rem;">{{ scan.get_diagnosis_result_display }}</span>
+      {% elif scan.diagnosis_result == "NO_TB_DETECTED" %}
+        <span class="badge badge-ok" style="font-size:0.95rem;">{{ scan.get_diagnosis_result_display }}</span>
+      {% else %}
+        <span class="badge badge-muted" style="font-size:0.95rem;">{{ scan.get_diagnosis_result_display }}</span>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-top:1.25rem;">
+    <div>
+      <h4>Original Radiograph</h4>
+      <img class="preview-img" src="{{ scan.image.url }}" alt="Uploaded chest X-ray">
+    </div>
+    <div>
+      <h4>Annotated Model Output</h4>
+      {% if scan.annotated_image %}
+        <img class="preview-img" src="{{ scan.annotated_image.url }}" alt="Annotated detection output">
+      {% else %}
+        <div class="card" style="background:#f8fafc; text-align:center; padding:3rem 1rem; color:#52677a;">
+          No annotated overlay available for this scan.
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-top:1.25rem;">
+    <div>
+      <h3>Summary</h3>
+      <p><strong>Highest TB confidence:</strong> {{ scan.confidence_percent }}%</p>
+      <p><strong>Detected regions:</strong> {{ scan.num_detections }}</p>
+      {% if scan.notes %}
+        <p><strong>Clinical note:</strong> {{ scan.notes }}</p>
+      {% endif %}
+    </div>
+    <div>
+      <h3>Recommended Next Steps</h3>
+      <ul>
+        {% for rec in scan.recommendations %}
+          <li>{{ rec }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  {% if scan.detections_json %}
+    <h3>Detection Details</h3>
+    <table>
+      <thead>
+        <tr><th>Class</th><th>Confidence</th><th>Bounding Box [x1, y1, x2, y2]</th></tr>
+      </thead>
+      <tbody>
+        {% for d in scan.detections_json %}
+          <tr>
+            <td><code>{{ d.class_name }}</code></td>
+            <td>{{ d.confidence|floatformat:3 }}</td>
+            <td><code>{{ d.bbox_xyxy }}</code></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+
+  <div style="margin-top:1.25rem;">
+    <a class="btn" href="{% url 'upload_xray' %}">Screen Another X-Ray</a>
+    <a class="btn btn-secondary" href="{% url 'dashboard' %}" style="margin-left:0.5rem;">Back to Dashboard</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{
+  "run_name": "tbx11k_yolo11s_baseline",
+  "split": "test",
+  "detection_metrics": {
+    "mAP50": 0.3986,
+    "mAP50_95": 0.1854,
+    "mean_precision": 0.3184,
+    "mean_recall": 0.5647,
+    "per_class_ap50": {
+      "0": 0.6495,
+      "1": 0.1476
+    }
+  },
+  "ranking_calibration": {
+    "roc_auc": 0.9908,
+    "pr_auc": 0.9751,
+    "brier_score": 0.032
+  },
+  "best_f1_operating_point": {
+    "threshold": 0.09,
+    "tn": 1121,
+    "fp": 2,
+    "fn": 5,
+    "tp": 114,
+    "sensitivity_recall": 0.958,
+    "specificity": 0.9982,
+    "precision_ppv": 0.9828,
+    "npv": 0.9956,
+    "f1": 0.9702,
+    "balanced_accuracy": 0.9781,
+    "mcc": 0.9672,
+    "cohen_kappa": 0.9671
+  },
+  "high_sensitivity_90pct_point": {
+    "threshold": 0.13,
+    "tn": 1122,
+    "fp": 1,
+    "fn": 9,
+    "tp": 110,
+    "sensitivity_recall": 0.9244,
+    "specificity": 0.9991,
+    "precision_ppv": 0.991,
+    "npv": 0.992,
+    "f1": 0.9565,
+    "balanced_accuracy": 0.9617,
+    "mcc": 0.9528,
+    "cohen_kappa": 0.9521
+  }
+}

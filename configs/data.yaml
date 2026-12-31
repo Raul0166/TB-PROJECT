@@ -1,0 +1,18 @@
+# TBX11K YOLO Dataset Configuration
+# Paths are resolved dynamically by ml/train.py relative to the repository root.
+# No hardcoded machine-specific paths!
+
+path: data/processed/tbx11k_yolo
+train: images/train
+val: images/val
+test: images/test
+
+# Detection classes:
+# 0 = active_tb   (Active Tuberculosis lesion bounding box)
+# 1 = obsolete_tb (Obsolete/Latent/Old Tuberculosis lesion bounding box)
+# Healthy and Sick (non-TB) X-rays are included as empty-label negative images
+# so the detector learns NOT to flag normal lungs or non-TB abnormalities as TB.
+nc: 2
+names:
+  0: active_tb
+  1: obsolete_tb
